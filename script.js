@@ -31,7 +31,7 @@ const PR = {
     n: 'DirectX 11 Rendering Engine',
     s: 'Archived — coursework',
     i: 'directx-engine.png',
-    d: 'A rendering engine built from scratch in C++ and DirectX 11 for GDENG03 — no engine abstraction. First triangle to ECS, IMGUI editor UI, scene management, texturing and a freefly camera.',
+    d: 'A rendering engine built from scratch in C++ and DirectX 11 for GDENG03 (Game Engines 03). No engine abstraction. First triangle to ECS, IMGUI editor UI, scene management, texturing and a freefly camera.',
     r: 'Solo developer (personal build); fog and shader architecture on a group variant.',
     t: ['C++', 'DirectX 11', 'HLSL', 'IMGUI', 'ECS'],
     c: ['Full rendering pipeline', 'Engine time & animation', 'Camera & input', 'IMGUI editor UI', 'Entity Component System'],
