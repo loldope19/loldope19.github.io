@@ -1,51 +1,105 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sydrenz Cao — Game Systems & Tools Programmer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sydrenz Cao — Game Systems &amp; Tools Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<div class="menubar"><span>File</span><span>Edit</span><span>Assets</span><span>GameObject</span><span>Component</span><span>Window</span><span>Help</span><i class="sp"></i><span class="doc">Portfolio.unity</span></div>
-<div class="toolbar"><span class="l">Sydrenz Cao</span><button id="play" title="Play">▶</button><button>❚❚</button><button>▶❚</button><span class="r">Layout: Open to work ▾</span></div>
-<main class="dock">
-<section class="panel" id="hier"><div class="tabs"><b class="on">Hierarchy</b></div><div class="body tree" id="tree"></div></section>
-<section class="panel" id="scene"><div class="tabs"><b class="on">Scene</b><b>Game</b></div><div class="body"><div class="scene">
-<span class="gz">persp · 2D</span>
-<div><div class="eb">// game systems &amp; tools programmer</div><h1>Sydrenz Anthony Cao</h1>
-<p>I build the <b>infrastructure that lets games ship</b> — editor tooling, gameplay systems, and the pipelines designers actually want to use.</p>
-<div class="btns"><button onclick="sel('projects')">Select Projects</button><a href="mailto:sydrenzcao09@gmail.com"><button>Get in touch</button></a></div></div>
-<img src="assets/images/profile.jpg" alt="Sydrenz Cao"></div></div></section>
-<section class="panel" id="insp"><div class="tabs"><b class="on">Inspector</b></div><div class="body" id="inspector"></div></section>
-<section class="panel" id="proj"><div class="tabs"><b class="on" data-p="pj">Project</b><b data-p="cs">Console</b></div><div class="body">
-<div class="pane on proj" id="pj"></div>
-<div class="pane con" id="cs"></div></div></section>
-</main>
-<div class="status"><span>Open to relocation · Skilled Worker visa</span><span>Laguna, PH → Sunderland, UK (soon™) · © 2026 Sydrenz Cao</span></div>
-<script>
-const SK={core:['C#','Unity Editor Scripting','C++','HLSL'],'unity systems':['Addressables','Assembly Definitions','ScriptableObjects','Object Pooling','EditorWindow'],'mobile & platforms':['Mobile-first','Android','iOS','WebGL','Free-to-play'],'tools & pipeline':['Git & GitHub','Visual Studio','DirectX 11','SFML','Godot']};
-const PR={'curation-curiosity':{n:'Curation Curiosity',s:'Featured — vertical slice',i:'curation-curiosity.png',d:'A 3D educational puzzle game where players restore animal totems by identifying biological traits. Touchscreen-first: swipe to rotate, tap to select, drag to answer.',r:'Programming Lead / Systems Engineer. The design lead authored all levels with my tools, without touching code.',t:['Unity','C#','Addressables','Custom Level Editor','Assembly Definitions','Android','WebGL'],c:['Assembly Definition Architecture','Custom Level Editor (EditorWindow)','Addressables Asset Pipeline','Event-Driven Touch Input','Particle Object Pooler'],l:[['play on itch.io','https://loldope19.itch.io/curation-curiosity-v041'],['video demo','https://youtu.be/7LQwD79f_xo'],['github','https://github.com/loldope19']]},
-'through-the-thicket':{n:'Through the Thicket',s:'Archived — collaborative',i:'beyond-the-thicket.png',d:'Collaborative RPG prototype. Full combat architecture and overworld persistence: defeated enemies stay gone, the player returns to their exact position after battle, all data-driven via ScriptableObjects.',r:'Contracted Programmer: combat architecture, persistence layer, and handover docs.',t:['Unity','C#','Combat Systems','ScriptableObjects'],c:['GameManager (persistent singleton)','CombatManager state machine','Enemy persistence system','EncounterData workflow','Technical handover guide'],l:[['itch.io','https://thicket-studios.itch.io/through-the-thicket']]},
-'directx-engine':{n:'DirectX 11 Rendering Engine',s:'Archived — coursework',i:'directx-engine.png',d:'A rendering engine built from scratch in C++ and DirectX 11 for GDENG03 — no engine abstraction. First triangle to ECS, IMGUI editor UI, scene management, texturing and a freefly camera.',r:'Solo developer (personal build); fog and shader architecture on a group variant.',t:['C++','DirectX 11','HLSL','IMGUI','ECS'],c:['Full rendering pipeline','Engine time & animation','Camera & input','IMGUI editor UI','Entity Component System'],l:[['github (personal)','https://github.com/loldope19/GDENG03_DirectX3D_Triangle'],['github (group)','https://github.com/FurehXD/GDENG03-Engine'],['video demo','https://youtu.be/NUpJJSo8ReY']]},
-'sfml-kong':{n:'SFML Kong',s:'Archived — coursework',i:'sfml-kong2.png',d:'Donkey Kong-inspired platformer in C++ and SFML. Buggy, but kept on purpose as a record of early-stage learning.',r:'Collaborative coursework.',t:['C++','SFML'],c:[],l:[['github','https://github.com/shrimp-n00dle/gdadprg_mco'],['video demo','https://youtu.be/dTYrfAS9PWA']]}};
-const CT=[['email','sydrenzcao09@gmail.com','mailto:sydrenzcao09@gmail.com'],['github','loldope19','https://github.com/loldope19'],['linkedin','sydrenz-anthony-cao','https://www.linkedin.com/in/sydrenz-anthony-cao-989707372'],['itch.io','loldope19','https://loldope19.itch.io']];
-const $=s=>document.querySelector(s),R=(l,v,c='')=>`<div class="row"><label>${l}</label><div class="f ${c}">${v}</div></div>`,
-C=(t,b)=>`<div class="comp"><h4 onclick="this.parentNode.classList.toggle('c')">${t}</h4><div class="rows">${b}</div></div>`,
-H=(n,ic)=>`<div class="hd"><div class="box">${ic}</div><div class="nm">${n}</div></div>`,
-A=(l,a)=>R(l,'Size '+a.length)+a.map((x,i)=>R('Element '+i,x)).join(''),
-LK=l=>l.map(([a,h])=>R('Link','<a href="'+h+'" target="_blank" rel="noopener">↗ '+a+'</a>')).join('');
-const V={about:()=>H('About','◈')+C('Profile (Script)',R('Status','Final year · DLSU Laguna, grad. mid-2026')+R('Specialisation','Tools &amp; Systems — Unity · C# · Mobile-first')+R('Target Market','UK · Mobile')+R('Education','BS Interactive Entertainment, Major in Game Development — De La Salle University'))+C('Bio (Text Area)',R('Text','Specialising in the systems and tooling layer between the engine and the designer. Focus: Unity editor tooling, gameplay systems architecture and runtime performance for mobile. I like work that makes other people\'s jobs easier — a level editor a designer can pick up without a tutorial, an asset pipeline that loads what it needs and nothing more. Looking for a junior tools/systems role in the UK.','ta')),
-skills:()=>H('Skills','▤')+C('Skill Groups (Script)',A('Groups',Object.keys(SK))),
-projects:()=>H('Projects','▦')+C('Project List (Script)',A('Projects',Object.values(PR).map(p=>p.n))),
-contact:()=>H('Contact','✉')+C('Contact (Script)',R('Open to','Junior systems &amp; tools roles, internships, collaborations. Mobile-first UK studios especially.')+CT.map(([a,v,h])=>R(a,'<a href="'+h+'" target="_blank">'+v+'</a>')).join(''))};
-Object.keys(SK).forEach(k=>V['sk:'+k]=()=>H(k,'▤')+C('Skill Group (Script)',A('Skills',SK[k]),'mono'));
-Object.entries(PR).forEach(([k,p])=>V[k]=()=>H(p.n,'▦')+C('Project (Script)',R('Status',p.s)+R('Description',p.d,'ta')+R('Role',p.r,'ta'))+C('Tech Stack',A('Tech',p.t))+(p.c.length?C('Contributions',A('Key work',p.c)):'')+C('Links',LK(p.l)));
-const T=[['Portfolio','','◆',0],['About','about','◈',1],['Skills','skills','▤',1],...Object.keys(SK).map(k=>[k,'sk:'+k,'·',2]),['Projects','projects','▦',1],...Object.entries(PR).map(([k,p])=>[p.n,k,'▫',2]),['Contact','contact','✉',1]];
-$('#tree').innerHTML=T.map(([n,id,ic,d])=>`<div data-id="${id}" style="padding-left:${6+d*14}px"><i>${d<2&&id!=='about'&&id!=='contact'?'▾':''}</i><span class="ic">${ic}</span>${n}</div>`).join('');
-$('#pj').innerHTML=Object.entries(PR).map(([k,p])=>`<div data-id="${k}"><img src="assets/images/${p.i}" alt=""><span>${p.n}</span></div>`).join('');
-const log=(c,m,l)=>$('#cs').insertAdjacentHTML('beforeend',`<div><em>${l}</em><span class="${c}">${m}</span></div>`);
-log('o','Portfolio loaded. 0 errors, 0 warnings.','[00:00]');CT.forEach(([a,v,h],i)=>log('','<b>'+a+'</b> → <a href="'+h+'" target="_blank">'+v+'</a>','[00:0'+(i+1)+']'));log('w','Warning: Sydrenz is available for hire. Consider sending a message.','[00:05]');
-function sel(id){$('#inspector').innerHTML=V[id]();document.querySelectorAll('[data-id]').forEach(e=>e.classList.toggle('sel',e.dataset.id===id))}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&t.dataset.id)sel(t.dataset.id);const b=e.target.closest('[data-p]');if(b){document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===b.dataset.p))}});
-$('#play').onclick=function(){document.body.classList.toggle('play');this.classList.toggle('on')};
-sel('about');
-</script></body></html>
+
+  <!-- Menu bar -->
+  <div class="menubar">
+    <span data-m="File">File</span>
+    <span data-m="Edit">Edit</span>
+    <span data-m="Assets">Assets</span>
+    <span data-m="GameObject">GameObject</span>
+    <span data-m="Component">Component</span>
+    <span data-m="Window">Window</span>
+    <span data-m="Help">Help</span>
+    <i class="sp"></i>
+    <span class="doc">Portfolio.unity</span>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <span class="l">Sydrenz Cao</span>
+    <button id="play" title="Play">▶</button>
+    <button>❚❚</button>
+    <button>▶❚</button>
+    <span class="r">Layout: Open to work ▾</span>
+  </div>
+
+  <!-- Docked panels -->
+  <main class="dock">
+
+    <!-- Hierarchy -->
+    <section class="panel" id="hier">
+      <div class="tabs">
+        <b class="on">Hierarchy</b>
+      </div>
+      <div class="body tree" id="tree"></div>
+    </section>
+
+    <!-- Scene / Game -->
+    <section class="panel" id="scene">
+      <div class="tabs">
+        <b class="on" data-v="sc">Scene</b>
+        <b data-v="gm">Game</b>
+      </div>
+      <div class="body">
+
+        <div class="vp on" id="sc">
+          <div class="scene">
+            <span class="gz">persp · 2D</span>
+            <div>
+              <div class="eb">// game systems &amp; tools programmer</div>
+              <h1>Sydrenz Anthony Cao</h1>
+              <p>I build the <b>infrastructure that lets games ship</b> — editor tooling, gameplay systems, and the pipelines designers actually want to use.</p>
+              <div class="btns">
+                <button onclick="sel('projects')">Select Projects</button>
+                <a href="mailto:sydrenzcao09@gmail.com"><button>Get in touch</button></a>
+              </div>
+            </div>
+            <img src="assets/images/profile.jpg" alt="Sydrenz Cao">
+          </div>
+        </div>
+
+        <div class="vp gm" id="gm"></div>
+
+      </div>
+    </section>
+
+    <!-- Inspector -->
+    <section class="panel" id="insp">
+      <div class="tabs">
+        <b class="on">Inspector</b>
+      </div>
+      <div class="body" id="inspector"></div>
+    </section>
+
+    <!-- Project / Console -->
+    <section class="panel" id="proj">
+      <div class="tabs">
+        <b class="on" data-p="pj">Project</b>
+        <b data-p="cs">Console</b>
+      </div>
+      <div class="body">
+        <div class="pane on proj" id="pj"></div>
+        <div class="pane con" id="cs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Status bar -->
+  <div class="status">
+    <span>Open to relocation · Will need visa sponsorship</span>
+    <span>Laguna, PH → Sunderland, UK (soon™) · © 2026 Sydrenz Cao</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
