@@ -117,7 +117,10 @@ const M = {
   GameObject: [['About', 'about'], ['Skills', 'skills'], ['Projects', 'projects'], ['Contact', 'contact']].map(([n, i]) => it(n, () => sel(i))),
   Component: Object.keys(SK).map(k => it(k, () => sel('sk:' + k))),
   Window: [it('Project', () => tab('pj')), it('Console', () => tab('cs'))],
-  Help: [it('View source ↗', 'https://github.com/loldope19/loldope19.github.io')]
+  Help: [it('About this page', () => {
+    log('o', 'Built with HTML, CSS and a bit of JavaScript.', '[--:--]');
+    tab('cs');
+  })]
 };
 let om = null;
 const closeM = () => {
@@ -129,7 +132,7 @@ function openM(s) {
   closeM();
   om = s;
   s.classList.add('open');
-  document.body.insertAdjacentHTML('beforeend', `<div class="dd" style="left:${s.getBoundingClientRect().left}px">${M[s.dataset.m].join('')}</div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="dd" style="left:${Math.min(s.getBoundingClientRect().left, innerWidth - 200)}px">${M[s.dataset.m].join('')}</div>`);
 }
 document.querySelectorAll('[data-m]').forEach(s => {
   s.onclick = e => {
